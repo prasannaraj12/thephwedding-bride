@@ -452,9 +452,13 @@ body {
 }
 
 .floating-music-icon-btn {
-  background: transparent;
-  border: none;
-  padding: 8px;
+  /* Round dark disc behind the speaker so it stays visible on light and dark sections */
+  background: rgba(23, 7, 11, 0.78);
+  border: 1px solid var(--gold-border);
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  padding: 0;
   margin: 0;
   cursor: pointer;
   color: var(--gold-foil);
@@ -478,7 +482,7 @@ body {
 }
 
 .floating-music-icon-btn.is-paused {
-  opacity: 0.6;
+  opacity: 0.85;
 }
 
 .floating-music-icon-btn.is-playing {
@@ -3554,7 +3558,7 @@ body {
 
   .floating-music-btn,
   .floating-music-icon-btn {
-    padding: 10px;
+    padding: 0;
     border-radius: 50%;
     pointer-events: auto !important;
   }
