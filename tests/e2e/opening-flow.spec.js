@@ -102,50 +102,6 @@ test.describe('curtain opening', () => {
     await expect(page.getByTestId('curtain-opening')).toHaveCount(0);
   });
 
-  test('music starts the moment the curtains are touched, and a later pause sticks', async ({ page }) => {
-    // Record play()/pause() on the wedding song only (other media on the page are ignored)
-    await page.addInitScript(() => {
-      window.__audioLog = [];
-      const isSong = (el) => /wedding-song/.test(el.currentSrc || el.src || '');
-      const { play, pause } = HTMLMediaElement.prototype;
-      HTMLMediaElement.prototype.play = function () {
-        if (isSong(this)) {
-          window.__audioLog.push('play');
-          if (!window.__playAt) window.__playAt = performance.now();
-        }
-        return play.call(this).catch(() => {});
-      };
-      // Exact moment the curtains finish (independent of test timing)
-      new MutationObserver(() => {
-        const el = document.querySelector('[data-testid="curtain-opening"]');
-        if (el) window.__curtainSeen = true;
-        else if (window.__curtainSeen && !window.__curtainGoneAt) window.__curtainGoneAt = performance.now();
-      }).observe(document, { childList: true, subtree: true });
-      HTMLMediaElement.prototype.pause = function () {
-        if (isSong(this)) window.__audioLog.push('pause');
-        return pause.call(this);
-      };
-    });
-    await page.goto('/');
-    const log = () => page.evaluate(() => window.__audioLog);
-    expect(await log()).not.toContain('play'); // nothing plays before the touch
-
-    // Touch the PH medallion: music starts immediately, while the curtains open
-    await page.getByRole('button', { name: 'Open the wedding invitation' }).click({ force: true });
-    expect(await log()).toContain('play');
-
-    // After the reveal, pausing via the music player isn't overridden by a later click handler
-    await expect(page.getByTestId('curtain-opening')).toHaveCount(0, { timeout: 10000 });
-    // The song started on the touch, well before the curtains finished opening
-    const { playAt, goneAt } = await page.evaluate(() => ({ playAt: window.__playAt, goneAt: window.__curtainGoneAt }));
-    expect(goneAt - playAt).toBeGreaterThan(2000);
-    const playsBefore = (await log()).filter((e) => e === 'play').length;
-    await page.locator('#floatingMusicBtn').click();
-    await page.locator('#hero').click({ position: { x: 20, y: 200 }, force: true });
-    const after = await log();
-    expect(after.filter((e) => e === 'play').length).toBe(playsBefore);
-  });
-
   test('keyboard: Enter on the medallion opens the curtains', async ({ page }) => {
     await openPausedAtLoad(page);
     await page.clock.runFor(1500);
@@ -163,7 +119,8 @@ test.describe('curtain opening', () => {
     for (const id of ['#countdown', '#families', '#events']) {
       await expect(page.locator(id)).toBeAttached();
     }
-    await expect(page.getByRole('complementary', { name: 'Music Control' })).toBeAttached();
+    // The bride-side invitation has no background music
+    await expect(page.getByRole('complementary', { name: 'Music Control' })).toHaveCount(0);
 
     // The bride-side invitation has no RSVP section
     await expect(page.locator('#rsvp')).toHaveCount(0);
@@ -210,62 +167,6 @@ test.describe('curtain opening', () => {
     expect(String(topEl)).not.toMatch(/^(BODY|HTML)$/);
     const html = await page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor);
     expect(html).toBe('rgba(0, 0, 0, 0)');
-  });
-
-  test('autoplay blocked: the music control invites one tap, and that tap plays the music', async ({ page }) => {
-    // Simulate a browser that refuses the first play() (strict autoplay policy)
-    await page.addInitScript(() => {
-      const real = HTMLMediaElement.prototype.play;
-      let refused = false;
-      HTMLMediaElement.prototype.play = function () {
-        if (!refused && /wedding-song/.test(this.currentSrc || this.src || '')) {
-          refused = true;
-          return Promise.reject(new DOMException('blocked', 'NotAllowedError'));
-        }
-        return real.call(this);
-      };
-    });
-    await page.goto('/');
-    await page.getByRole('button', { name: 'Open the wedding invitation' }).click({ force: true });
-    await expect(page.getByTestId('curtain-opening')).toHaveCount(0, { timeout: 10000 });
-
-    // Never shows music as playing; clearly offers to enable it
-    const btn = page.locator('#floatingMusicBtn');
-    await expect(btn).toHaveAttribute('aria-pressed', 'false');
-    await expect(btn).toHaveAttribute('aria-label', 'Tap to play wedding music');
-    await expect(page.getByText('Tap for music')).toBeVisible();
-
-    // One tap starts it (force: the button gently pulses, so it's never "stable")
-    await btn.click({ force: true });
-    await expect(btn).toHaveAttribute('aria-pressed', 'true', { timeout: 8000 });
-    await expect(page.getByText('Tap for music')).toHaveCount(0);
-  });
-
-  test('music toggle pauses and resumes real playback; one song instance only', async ({ page }) => {
-    // Track every <audio> element created for the song
-    await page.addInitScript(() => {
-      window.__songs = [];
-      const play = HTMLMediaElement.prototype.play;
-      HTMLMediaElement.prototype.play = function () {
-        if (/wedding-song/.test(this.currentSrc || this.src || '') && !window.__songs.includes(this)) window.__songs.push(this);
-        return play.call(this);
-      };
-    });
-    await page.goto('/');
-    await page.reload(); // refresh before opening: still exactly one song afterwards
-    await page.getByRole('button', { name: 'Open the wedding invitation' }).click({ force: true });
-
-    const btn = page.locator('#floatingMusicBtn');
-    await expect(btn).toHaveAttribute('aria-pressed', 'true', { timeout: 8000 });
-    await expect(page.getByTestId('curtain-opening')).toHaveCount(0, { timeout: 10000 });
-
-    await btn.click(); // pause
-    await expect(btn).toHaveAttribute('aria-pressed', 'false');
-    expect(await page.evaluate(() => window.__songs.every((a) => a.paused))).toBe(true);
-
-    await btn.click(); // resume
-    await expect(btn).toHaveAttribute('aria-pressed', 'true', { timeout: 8000 });
-    expect(await page.evaluate(() => window.__songs.filter((a) => !a.paused).length)).toBe(1);
   });
 
   test('reduced motion: no curtains, homepage shown immediately', async ({ browser }, testInfo) => {

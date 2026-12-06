@@ -1,10 +1,8 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
-import { MusicProvider, useMusic } from './context/MusicContext';
 import StaticBackground from './components/invitation/StaticBackground';
 import FloatingRosePetals from './components/invitation/FloatingRosePetals';
 import Navigation from './components/layout/Navigation';
-import MusicPlayer from './components/layout/MusicPlayer';
 import Hero from './sections/Hero';
 import Countdown from './sections/Countdown';
 import Families from './sections/Families';
@@ -27,25 +25,17 @@ function prefersReducedMotion() {
 }
 
 function WeddingApp() {
-  const { playMusic, pauseMusic } = useMusic();
   // Curtains play on every page load (skipped only for reduced-motion users)
   const [showCurtains, setShowCurtains] = useState(() => !prefersReducedMotion());
   const [curtainKey, setCurtainKey] = useState(0);
   // Camera push after the curtains: 'held' (waiting behind them) -> 'zoom' -> 'none'
   const [entrance, setEntrance] = useState(() => (showCurtains ? 'held' : 'none'));
 
-  // Music starts on the visitor's first touch/click: the curtain touch when the
-  // curtains are shown, otherwise the first touch/click anywhere on the page.
-  const musicStartedRef = useRef(false);
-
   // Mobile Safari / Chrome can restore this page from the back/forward cache
-  // without reloading it. Treat that as a revisit: close the curtains again,
-  // stop the music, and let the next curtain touch start it.
+  // without reloading it. Treat that as a revisit: close the curtains again.
   useEffect(() => {
     const onPageShow = (e) => {
       if (!e.persisted || prefersReducedMotion()) return;
-      pauseMusic();
-      musicStartedRef.current = false;
       window.scrollTo(0, 0);
       setEntrance('held');
       setShowCurtains(true);
@@ -53,31 +43,8 @@ function WeddingApp() {
     };
     window.addEventListener('pageshow', onPageShow);
     return () => window.removeEventListener('pageshow', onPageShow);
-  }, [pauseMusic]);
+  }, []);
   const handleEntered = useCallback(() => setEntrance('none'), []);
-
-  const startMusic = () => {
-    if (musicStartedRef.current) return;
-    musicStartedRef.current = true;
-    playMusic();
-  };
-
-  useEffect(() => {
-    const handleFirstInteraction = () => {
-      // Already started by the curtains: don't fight a later pause on the music player
-      if (musicStartedRef.current) return;
-      musicStartedRef.current = true;
-      playMusic();
-    };
-
-    window.addEventListener('click', handleFirstInteraction, { once: true });
-    window.addEventListener('touchstart', handleFirstInteraction, { once: true, passive: true });
-
-    return () => {
-      window.removeEventListener('click', handleFirstInteraction);
-      window.removeEventListener('touchstart', handleFirstInteraction);
-    };
-  }, [playMusic]);
 
   return (
     <>
@@ -91,8 +58,6 @@ function WeddingApp() {
       {showCurtains && (
         <CurtainOpening
           key={curtainKey}
-          // Music starts with the touch that opens the curtains
-          onOpen={startMusic}
           onDone={() => {
             setShowCurtains(false);
             setEntrance('zoom');
@@ -126,8 +91,6 @@ const MainWebsite = React.memo(function MainWebsite({ entrance = 'none', onEnter
         <FloatingRosePetals />
         {/* 3. Top Navigation Bar (Always visible) */}
         <Navigation />
-        {/* 4. Floating Music Controller (Bottom Right) */}
-        <MusicPlayer />
       </>
     ),
     []
@@ -175,8 +138,6 @@ const MainWebsite = React.memo(function MainWebsite({ entrance = 'none', onEnter
 
 export default function App() {
   return (
-    <MusicProvider>
-      <WeddingApp />
-    </MusicProvider>
+    <WeddingApp />
   );
 }
