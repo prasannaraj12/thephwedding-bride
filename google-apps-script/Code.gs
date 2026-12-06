@@ -14,7 +14,7 @@
  * 10. Paste the Web App URL into RSVP.jsx (RSVP_ENDPOINT) or .env (VITE_RSVP_ENDPOINT).
  */
 
-const SHEET_NAME = 'Wedding RSVP Responses';
+const SHEET_NAME = "Father's Invitation RSVPs";
 
 /**
  * Handle GET requests (for testing and health check in browser)
@@ -105,11 +105,14 @@ function doPost(e) {
     const ss = SpreadsheetApp.getActiveSpreadsheet();
     let sheet = ss.getSheetByName(SHEET_NAME);
     
-    // If the named sheet doesn't exist, use the active sheet or create it
+    // Create the dedicated tab if it doesn't exist yet (or rename default Sheet1 if empty)
     if (!sheet) {
-      sheet = ss.getActiveSheet();
-      if (sheet.getName() === 'Sheet1') {
-        sheet.setName(SHEET_NAME);
+      const activeSheet = ss.getActiveSheet();
+      if (activeSheet.getName() === 'Sheet1' && activeSheet.getLastRow() === 0) {
+        activeSheet.setName(SHEET_NAME);
+        sheet = activeSheet;
+      } else {
+        sheet = ss.insertSheet(SHEET_NAME);
       }
     }
 
