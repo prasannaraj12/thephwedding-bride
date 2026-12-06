@@ -1,50 +1,31 @@
-# Wedding Invitation — Simple (Father's Invitation)
+# Prithvi Raj & Harshini — Wedding Invitation
 
-A simple, traditional single-page wedding invitation, written from the groom's
-father's perspective. Built with React + Vite, hosted free on GitHub Pages.
+A royal, cinematic, luxury South Indian wedding invitation web experience for **Prithvi Raj & Harshini**.
 
-## Updating the details
+## ✨ Features
+- **Cinematic Opening Video**: Fullscreen intro with tap-to-open and sound toggle.
+- **Scratch Card**: Interactive canvas reveal for wedding details.
+- **Live Countdown Timer**: Real-time ticker to the auspicious celebration.
+- **Lineage & Families**: Editorial family introduction with official wedding emblem.
+- **Our Story**: Interactive flight journey from Chennai to Boston.
+- **Schedule of Events**: Compact vertical timeline for all wedding ceremonies.
+- **RSVP Card**: Instant WhatsApp confirmation & guest registration.
+- **Ambient Nadaswaram Controller**: Floating audio playback.
 
-**All content lives in one file: `src/data/wedding.js`.**
-Names, dates, times, venues, family details, the RSVP WhatsApp number and the
-contact phone are all there. No component code needs to change.
+## 🛠️ Built With
+- **React 19**
+- **Vite**
+- **Framer Motion**
+- **Lucide Icons**
+- **Vanilla CSS**
 
-Anything written in `[square brackets]` is a placeholder and appears highlighted
-on the site until replaced. Still to fill in:
-
-- `host.phone` — father's phone number (adds a "Call" button in RSVP)
-- `rsvp.whatsappNumber` — number that receives RSVPs, digits only with country
-  code, e.g. `919876543210` (until set, WhatsApp asks the guest whom to send to)
-- `venues.*.address` — full street addresses of both venues
-- `siteUrl` — optional; the final website address for the share message
-
-## Run locally
-
-```
+## 🚀 Running Locally
+```bash
 npm install
 npm run dev
 ```
 
-## Publish on GitHub Pages (free)
-
-1. Create a new **public** repository on GitHub named `wedding-invitation-simple`
-   (if you use another name, change `base` in `vite.config.js` to match).
-2. In this folder:
-   ```
-   git init
-   git add .
-   git commit -m "Wedding invitation website"
-   git branch -M main
-   git remote add origin https://github.com/<your-username>/wedding-invitation-simple.git
-   git push -u origin main
-   ```
-3. On GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-4. The workflow in `.github/workflows/deploy.yml` builds and deploys on every push
-   to `main`. The site will be at
-   `https://<your-username>.github.io/wedding-invitation-simple/`.
-
-## RSVP storage
-
-RSVPs are sent to WhatsApp — no backend, no cost. If you later want responses
-collected in a spreadsheet, free options are a Google Form (link from the RSVP
-section) or a Google Sheet with a Google Apps Script web endpoint.
+## 📦 Production Build
+```bash
+npm run build
+```
