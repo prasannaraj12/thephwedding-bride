@@ -24,7 +24,8 @@ function calendarFiles() {
 }
 
 export default defineConfig({
-  base: '/thephwedding/',
+  // Relative base: the bride-side build can be hosted at any path, independent of the groom-side site
+  base: './',
   plugins: [react(), calendarFiles()],
   server: {
     port: 3000,

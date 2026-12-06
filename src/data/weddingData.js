@@ -95,14 +95,6 @@ export const venue = {
   placeholder: 'Venue details will be updated shortly.'
 };
 
-export const rsvp = {
-  dietaryOptions: [
-    'Traditional South Indian Banana Leaf Feast',
-    'Sattvic',
-    'Vegan'
-  ]
-};
-
 export const theme = {
   maroon: '#4d0a16',
   crimsonDeep: '#32060e',

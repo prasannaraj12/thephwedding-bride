@@ -23,11 +23,11 @@ export default function ScratchCard() {
           </div>
 
           {/* 2. Eyebrow & Section Heading with Flanking Gold Lines */}
-          <p className="family-note-eyebrow">FROM THE GROOM&apos;S FAMILY</p>
+          <p className="family-note-eyebrow">FROM THE BRIDE&apos;S FATHER</p>
 
           <div className="std-title-row family-note-title-row">
             <span className="std-flank-line" aria-hidden="true" />
-            <h2 className="std-main-heading family-note-heading">A Note from Our Family</h2>
+            <h2 className="std-main-heading family-note-heading">A Heartfelt Invitation</h2>
             <span className="std-flank-line" aria-hidden="true" />
           </div>
 
@@ -38,21 +38,23 @@ export default function ScratchCard() {
             <span className="std-sub-flank-line" />
           </div>
 
-          {/* 3. Personal Family Message */}
+          {/* 3. Personal invitation from the bride's father */}
           <div className="family-note-body">
             <p className="family-note-paragraph">
-              With great happiness in our hearts, we invite you and your family to be part of this
-              beautiful celebration as our son Prithvi Raj begins a new chapter of life with Harshini.
+              With immense joy and happiness, I cordially invite you and your family to grace the
+              wedding celebrations of my beloved daughter, Harshini, with Prithvi&nbsp;Raj.
             </p>
             <p className="family-note-paragraph">
-              Your presence, love and blessings would mean so much to us and make this special
-              occasion even more memorable.
+              Your gracious presence and blessings will make this special occasion even more
+              memorable for our family.
             </p>
-            <p className="family-note-paragraph">We look forward to celebrating together!</p>
+            <p className="family-note-paragraph">
+              We warmly look forward to celebrating this beautiful occasion with you.
+            </p>
 
             <div className="family-note-closing">
-              <p className="family-note-signoff">With love,</p>
-              <p className="family-note-signature">G. Venkatesan &amp; Family</p>
+              <p className="family-note-signoff">With warm regards,</p>
+              <p className="family-note-signature">M. Muthukumar</p>
             </div>
           </div>
         </div>

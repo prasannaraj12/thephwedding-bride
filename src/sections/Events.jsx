@@ -96,7 +96,7 @@ function EventsHeading() {
           <path d="M36 7C44 0 52 0 60 7C68 14 76 14 84 7C76 0 68 0 60 7C52 14 44 14 36 7Z" strokeWidth="1.1" />
         </svg>
       </span>
-      <p className="evt-heading-lead">Four occasions. One beautiful journey.</p>
+      <p className="evt-heading-lead">Two occasions. One beautiful journey.</p>
     </header>
   );
 }

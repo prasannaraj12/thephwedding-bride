@@ -10,7 +10,6 @@ import ScratchCard from './sections/ScratchCard';
 import Countdown from './sections/Countdown';
 import Families from './sections/Families';
 import Events from './sections/Events';
-import RSVP from './sections/RSVP';
 import Footer from './sections/Footer';
 import CurtainOpening from './components/opening/CurtainOpening';
 
@@ -141,7 +140,6 @@ const MainWebsite = React.memo(function MainWebsite({ entrance = 'none', onEnter
         <Countdown />
         <Families />
         <Events />
-        <RSVP />
         <Footer />
       </>
     ),

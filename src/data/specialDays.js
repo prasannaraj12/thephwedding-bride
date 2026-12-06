@@ -1,5 +1,5 @@
 /**
- * The three wedding celebrations: the single source for the calendar, the event
+ * The two wedding celebrations on the bride's side (27th & 28th January): the single source for the calendar, the event
  * panel and the date buttons. Everything shown (highlighted cells, weekday, month
  * names, labels, directions links) is worked out from these entries.
  *
@@ -40,32 +40,5 @@ export const SPECIAL_DAYS = [
     description: 'The wedding ceremony, followed by a traditional South Indian feast.',
     directionsUrl: directionsTo('Shri Umadri Mahal, Chennai'),
     art: 'mandap'
-  },
-  {
-    id: 'thanjavur-reception',
-    date: '2027-02-03',
-    title: 'Reception Lunch',
-    time: '11:00 AM onwards',
-    startsAt: '11:00',
-    holdUntil: '16:00',
-    venue: 'Shri Vaari Sesha Mahal',
-    locality: 'Thanjavur, Tamil Nadu',
-    address: '1451, Rahman Nagar Main Road, Near New Bus Stand, Kalaignar Nagar, Thanjavur, Tamil Nadu – 613004',
-    description: 'I warmly invite you and your family to join us for the reception lunch in Thanjavur and bless the newlyweds.',
-    directionsUrl: directionsTo('Shri Vaari Sesha Mahal, 1451, Rahman Nagar Main Road, Kalaignar Nagar, Thanjavur, Tamil Nadu 613004'),
-    art: 'pavilion'
-  },
-  {
-    id: 'post-wedding-reception',
-    date: '2027-02-07',
-    title: 'Post-Wedding Reception',
-    time: '6:00 PM onwards',
-    startsAt: '18:00',
-    holdUntil: '22:00',
-    venue: 'Anand Grand Palace',
-    locality: 'Hosur, Tamil Nadu',
-    description: 'An evening of celebration and togetherness with family and friends.',
-    directionsUrl: directionsTo('Anand Grand Palace, Hosur, Tamil Nadu'),
-    art: 'lamps'
   }
 ];

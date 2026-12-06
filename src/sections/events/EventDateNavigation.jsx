@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { readDate } from './calendarDates';
 
-/** 27 Jan | 28 Jan | 07 Feb: the same selection as the calendar, as three buttons */
+/** 27 Jan | 28 Jan: the same selection as the calendar, as date buttons */
 export default function EventDateNavigation({ events, selectedId, onSelect, still }) {
   return (
     <div className="evt-nav" role="group" aria-label="Choose a celebration">

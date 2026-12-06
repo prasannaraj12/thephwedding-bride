@@ -17,7 +17,6 @@ export default function Navigation({ isVisible = true }) {
       { href: '#scratchSection', label: 'INVITATION' },
       { href: '#families', label: 'FAMILIES' },
       { href: '#events', label: 'SCHEDULE' },
-      { href: '#rsvp', label: 'RSVP' },
     ],
     []
   );

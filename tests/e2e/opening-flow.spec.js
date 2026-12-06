@@ -160,22 +160,13 @@ test.describe('curtain opening', () => {
     await expect(page.getByTestId('curtain-opening')).toHaveCount(0, { timeout: 10000 });
 
     await expect(page.getByRole('timer', { name: /Live countdown/i })).toBeAttached();
-    for (const id of ['#countdown', '#families', '#story', '#events', '#rsvp']) {
+    for (const id of ['#countdown', '#families', '#events']) {
       await expect(page.locator(id)).toBeAttached();
     }
     await expect(page.getByRole('complementary', { name: 'Music Control' })).toBeAttached();
 
-    // RSVP: question 1 (Yes) -> question 2 asks for the name, one question at a time (not submitted)
-    const yes = page.getByRole('button', { name: 'Yes, absolutely!' });
-    await yes.scrollIntoViewIfNeeded();
-    await yes.click();
-    await expect(page.getByRole('progressbar', { name: 'RSVP progress' })).toHaveAttribute('aria-valuetext', 'Question 2 of 7');
-    const name = page.getByRole('textbox', { name: 'What should we call you?' });
-    await name.scrollIntoViewIfNeeded();
-    await name.fill('Test Guest');
-    await expect(name).toHaveValue('Test Guest');
-    await page.getByRole('button', { name: 'Continue', exact: true }).click();
-    await expect(page.getByRole('progressbar', { name: 'RSVP progress' })).toHaveAttribute('aria-valuetext', 'Question 3 of 7');
+    // The bride-side invitation has no RSVP section
+    await expect(page.locator('#rsvp')).toHaveCount(0);
   });
 
   test('every refresh starts with the curtains fully closed again', async ({ page }) => {

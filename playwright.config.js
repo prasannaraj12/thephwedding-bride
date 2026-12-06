@@ -20,14 +20,14 @@ export default defineConfig({
   retries: 0,
   reporter: [['list']],
   use: {
-    baseURL: 'http://localhost:3000/wedding-invitation-simple/',
+    baseURL: 'http://localhost:3000/',
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
     ...(chromiumPath ? { launchOptions: { executablePath: chromiumPath } } : {})
   },
   webServer: {
     command: 'npm run dev',
-    url: 'http://localhost:3000/wedding-invitation-simple/',
+    url: 'http://localhost:3000/',
     reuseExistingServer: true,
     timeout: 120_000
   },
