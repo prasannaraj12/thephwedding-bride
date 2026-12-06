@@ -14,7 +14,6 @@ export default function Navigation({ isVisible = true }) {
   const navLinks = useMemo(
     () => [
       { href: '#hero', label: 'HOME' },
-      { href: '#scratchSection', label: 'INVITATION' },
       { href: '#families', label: 'FAMILIES' },
       { href: '#events', label: 'SCHEDULE' },
     ],

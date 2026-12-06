@@ -6,7 +6,6 @@ import FloatingRosePetals from './components/invitation/FloatingRosePetals';
 import Navigation from './components/layout/Navigation';
 import MusicPlayer from './components/layout/MusicPlayer';
 import Hero from './sections/Hero';
-import ScratchCard from './sections/ScratchCard';
 import Countdown from './sections/Countdown';
 import Families from './sections/Families';
 import Events from './sections/Events';
@@ -136,7 +135,6 @@ const MainWebsite = React.memo(function MainWebsite({ entrance = 'none', onEnter
   const sections = useMemo(
     () => (
       <>
-        <ScratchCard />
         <Countdown />
         <Families />
         <Events />

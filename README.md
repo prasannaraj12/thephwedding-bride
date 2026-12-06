@@ -3,7 +3,7 @@
 This is the **bride's side** version of the wedding invitation, built from the groom-side
 site (prithvilabs/thephwedding) and deployed separately. Differences from the groom side:
 
-- The invitation panel is written by the bride's father, Mr. M. Muthukumar.
+- The groom's family invitation panel ("A Note from Our Family") is removed.
 - Special Days lists only 27 January (Pre-Wedding Reception) and 28 January (Wedding Ceremony).
 - There is no RSVP section, RSVP form, or RSVP navigation link.
 - `vite.config.js` uses a relative base (`./`), so `dist/` can be hosted at any URL or repository name.
