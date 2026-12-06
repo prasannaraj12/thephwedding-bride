@@ -22,6 +22,7 @@ export const SPECIAL_DAYS = [
     holdUntil: '22:00',
     venue: 'Shri Umadri Mahal',
     locality: 'Chennai',
+    place: 'Chennai, Tamil Nadu', // shown on the event card
     description: 'An evening of celebrations, music, dance, and joyful moments with family and friends.',
     directionsUrl: directionsTo('Shri Umadri Mahal, Chennai'),
     art: 'pavilion'
@@ -35,6 +36,7 @@ export const SPECIAL_DAYS = [
     endsAt: '10:30',
     venue: 'Shri Umadri Mahal',
     locality: 'Chennai',
+    place: 'Chennai, Tamil Nadu', // shown on the event card
     description: 'The wedding ceremony, followed by a traditional South Indian feast.',
     directionsUrl: directionsTo('Shri Umadri Mahal, Chennai'),
     art: 'mandap'

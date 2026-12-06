@@ -17,7 +17,7 @@ function EventMetadata({ event }) {
         <MapPin size={17} strokeWidth={1.5} aria-hidden="true" />
         <span>
           {event.venue}
-          <small>{event.address || event.locality}</small>
+          <small>{event.place || event.locality}</small>
         </span>
       </li>
     </ul>
