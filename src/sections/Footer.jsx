@@ -34,14 +34,6 @@ const WhatsAppIcon = ({ size = 15, className = '' }) => (
   </svg>
 );
 
-const SHARE_MESSAGE = () =>
-  `Dear Family and Friends,\n\n` +
-  `I warmly invite you and your family to attend my son *Prithvi Raj*'s wedding with *Harshini* on Thursday, 28 January 2027, at Shri Umadri Mahal, Chennai.\n\n` +
-  `Please visit our wedding invitation for the complete details. We look forward to celebrating this special occasion with you.\n\n` +
-  `${window.location.origin}${window.location.pathname}\n\n` +
-  `Regards,\n` +
-  `G. Venkatesan & Family`;
-
 export default function Footer() {
   return (
     <footer className="final-ceremonial-footer">
@@ -58,18 +50,6 @@ export default function Footer() {
 
         {/* Date & Location Stamp */}
         <div className="footer-date-stamp">28TH JANUARY 2027 · CHENNAI, TAMIL NADU</div>
-
-        {/* Share the invitation on WhatsApp (message in the groom's father's words) */}
-        <a
-          href={`https://wa.me/?text=${encodeURIComponent(SHARE_MESSAGE())}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="whatsapp-action-btn"
-          style={{ display: 'inline-flex', margin: '22px auto 4px' }}
-        >
-          <WhatsAppIcon size={16} />
-          <span>Share Invitation</span>
-        </a>
 
         {/* Decorative Gold Flourish Divider */}
         <div className="gold-divider-flourish footer-divider-flourish" aria-hidden="true">
