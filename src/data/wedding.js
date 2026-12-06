@@ -30,7 +30,7 @@ export const wedding = {
     signature: 'G. Venkatesan',
     // Contact number for guests (shown as a "Call" button).
     // Use the full number with country code, e.g. '+91 98765 43210'.
-    phone: '[Father’s phone number]',
+    phone: '+91 97895 91392',
   },
 
   // ---------- Main wedding ----------
@@ -111,7 +111,7 @@ export const wedding = {
     // WhatsApp number that receives RSVPs: digits only, with country code,
     // no + or spaces. Example: '919876543210'.
     // While empty, WhatsApp opens and the guest chooses whom to send it to.
-    whatsappNumber: '',
+    whatsappNumber: '919789591392',
     maxGuests: 10,
   },
 
