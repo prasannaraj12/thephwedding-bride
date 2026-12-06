@@ -12,9 +12,30 @@
  * 8. Who has access: "Anyone" (allows guests to submit without Google login).
  * 9. Click "Deploy", authorize permissions when prompted, and copy the Web App URL.
  * 10. Paste the Web App URL into RSVP.jsx (RSVP_ENDPOINT) or .env (VITE_RSVP_ENDPOINT).
+ *
+ * Updating an EXISTING deployment (keeps the same URL, so neither website changes):
+ * saving this file does NOT change what the live URL runs. After pasting, go to
+ * Deploy > Manage deployments > pencil (Edit) on the active Web app > Version: "New version"
+ * > Deploy. Do not use "New deployment" for an update: that creates a different URL.
  */
 
-const SHEET_NAME = "Father's Invitation RSVPs";
+/**
+ * One spreadsheet, one tab per invitation website. Both sites post to the same
+ * Web App URL; the `source` field each site sends decides the tab:
+ *   - Father's invitation (thephwedding) sends  source: "Father's Invitation"
+ *   - Original invitation (wedding-invitation-) sends source: "Wedding Website"
+ * Only the exact father's label goes to the father's tab; every other submission
+ * (including any without a source) goes to the original tab, so the original site
+ * keeps working without any change to its code.
+ * Existing tabs (e.g. the older "Wedding RSVP Responses") are never read, renamed or cleared.
+ */
+const ORIGINAL_SHEET_NAME = 'Original Invitation RSVPs';
+const FATHER_SHEET_NAME = "Father's Invitation RSVPs";
+const FATHER_SOURCE = "Father's Invitation";
+
+function sheetNameForSource(source) {
+  return source === FATHER_SOURCE ? FATHER_SHEET_NAME : ORIGINAL_SHEET_NAME;
+}
 
 /**
  * Handle GET requests (for testing and health check in browser)
@@ -101,20 +122,11 @@ function doPost(e) {
       }
     }
 
-    // 4. Open Google Sheet
+    // 4. Open the tab for this invitation; create it (once) if it doesn't exist yet.
+    // Runs inside the script lock, so two first submissions can't create duplicate tabs.
     const ss = SpreadsheetApp.getActiveSpreadsheet();
-    let sheet = ss.getSheetByName(SHEET_NAME);
-    
-    // Create the dedicated tab if it doesn't exist yet (or rename default Sheet1 if empty)
-    if (!sheet) {
-      const activeSheet = ss.getActiveSheet();
-      if (activeSheet.getName() === 'Sheet1' && activeSheet.getLastRow() === 0) {
-        activeSheet.setName(SHEET_NAME);
-        sheet = activeSheet;
-      } else {
-        sheet = ss.insertSheet(SHEET_NAME);
-      }
-    }
+    const sheetName = sheetNameForSource(source);
+    const sheet = ss.getSheetByName(sheetName) || ss.insertSheet(sheetName);
 
     // 5. Ensure headers exist on row 1
     const headers = [
@@ -189,7 +201,8 @@ function doPost(e) {
         success: true,
         message: 'RSVP submitted successfully',
         timestamp: formattedTimestamp,
-        guest: fullName
+        guest: fullName,
+        sheet: sheetName
       })
     ).setMimeType(ContentService.MimeType.JSON);
 
