@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useRef, useState, useEffect, useCallback, useMemo } from 'react';
-import weddingSong from '../assets/kalyana-virundhu.mp3';
+import weddingSong from '../assets/nadhaswara-mangala-isai.mp3';
 
 const MusicContext = createContext(null);
 
